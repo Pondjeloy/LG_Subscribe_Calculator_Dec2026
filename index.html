@@ -2159,12 +2159,13 @@
 <div class="text-xs text-gray-500 leading-relaxed px-2 rd-notes">
  <p class="mb-1"><strong>หมายเหตุ:</strong></p>
  <ol style="list-style:decimal;padding-left:18px;line-height:1.7">
- <li>ราคานี้คำนวณจาก Price list ธ.ค. (LGETH 30 พ.ย. 2569) · โปรโมชันตั้งแต่ 1–31 ธ.ค. 2569 · คอมโบ Special Combo Promotion 10% (ใหม่ 2+ / เดิม 1+) 8–31 ธ.ค. 2569 · STAGE301 ราคา 199/เดือน ไม่ร่วมส่วนลดอื่น</li>
- <li x-text="waterComboFootnote()"></li>
- <li>สินค้าเครื่องกรองน้ำ พื้นที่บริการไม่ครอบคลุมทั่วประเทศ กรุณาตรวจสอบก่อนติดตั้ง</li>
+ <!-- หมายเหตุ (2026-12-02): แต่ละบรรทัดโชว์เฉพาะเมื่อใช้กับโปรเดือนนี้ / สินค้าในรายการ · บรรทัดแรกให้ apply_<month>.py แก้ทุกเดือน -->
+ <li>ราคานี้คำนวณจาก Price list ธ.ค. (LGETH 30 พ.ย. 2569) · โปรโมชันตั้งแต่ 1–31 ธ.ค. 2569</li>
+ <li x-show="remarkComboLine()" x-text="remarkComboLine()"></li>
  <li x-show="isEventPromoActive()" x-text="(promoConfig.eventPromo.name || 'โปรอีเวนต์') + ' มีผล ' + fmtDate(promoConfig.eventPromo.dateStart) + ' – ' + fmtDate(promoConfig.eventPromo.dateEnd)"></li>
- <li x-show="isSpecialComboEffective()" x-text="'โปร ' + (promoConfig.special.name || 'Combo') + ' มีผลถึง ' + fmtDate(promoConfig.special.dateEnd)"></li>
- <li x-show="!isSpecialComboEffective()" x-text="'โปรเดือนปกติมีผลถึง ' + fmtDate(promoConfig.normal.dateEnd)"></li>
+ <li x-show="cartHasNoComboItem()" x-text="remarkNoComboLine()"></li>
+ <li x-show="cart.some(it => isWaterItem(it) && !it.outright)" x-text="waterComboFootnote()"></li>
+ <li x-show="cart.some(it => isWaterItem(it))">สินค้าเครื่องกรองน้ำ พื้นที่บริการไม่ครอบคลุมทั่วประเทศ กรุณาตรวจสอบก่อนติดตั้ง</li>
  <li x-show="hasTvAdvance()" x-text="cartTvAdvanceLabel()"></li>
  <li x-show="hasTvAdvance()">
  <template x-for="(line, ai) in advanceComboRemarkLines()" :key="'adv-note-' + ai">
@@ -2175,11 +2176,6 @@
  <li x-show="cart.length > 0">ราคารวมค่าจัดส่งและค่าติดตั้งเบื้องต้นเรียบร้อยแล้ว (พื้นที่มาตรฐานตามบริษัท)</li>
  <li x-show="cartRemarkGiftLines().length">
  <template x-for="(line, gi) in cartRemarkGiftLines()" :key="'gift-remark-' + gi">
- <div x-text="line"></div>
- </template>
- </li>
- <li>
- <template x-for="(line, ri) in racAs35GiftLines()" :key="'rac-as35-' + ri">
  <div x-text="line"></div>
  </template>
  </li>
@@ -2416,7 +2412,7 @@ function lgCalculator() {
  compareB: { term: '5Y', serviceType: 'Visit', modelIndices: [] },
  cart: [],
  toast: { show: false, msg: '' },
- buildVersion: '2026.12.02-v7',
+ buildVersion: '2026.12.02-v8',
  summaryAudience: 'product',
  summaryAudienceLabel() {
  return {general:'แบบทั่วไป', credit:'แบบบัตรเครดิต', account:'แบบหักบัญชีอัตโนมัติ', product:'เฉพาะสินค้าและราคา'}[this.summaryAudience] || 'แบบทั่วไป';
@@ -4997,6 +4993,38 @@ function lgCalculator() {
  },
  // ของแถม (แถมฟรี) — รับประกัน 1 ปี แสดงเฉพาะเมื่อมีของแถมจริงเท่านั้น
  // ห้ามโชว์ *ของแถมรับประกัน 1 ปี ถ้าไม่มีแถม
+ racAs35PromoOn: false,
+ remarkTierText(promo) {
+   const n = (promo && promo.newTiers && promo.newTiers[0]) || null;
+   const e = (promo && promo.existTiers && promo.existTiers[0]) || null;
+   const parts = [];
+   if (n) parts.push('ลูกค้าใหม่ ' + n.min + ' เครื่องขึ้นไป');
+   if (e) parts.push('ลูกค้าเดิม ' + e.min + ' เครื่องขึ้นไป');
+   return parts.join(' / ');
+ },
+ remarkComboLine() {
+   const special = this.isSpecialComboEffective();
+   const promo = special ? (this.promoConfig && this.promoConfig.special) : (this.promoConfig && this.promoConfig.normal);
+   if (!promo) return '';
+   const tiers = [].concat(promo.newTiers || [], promo.existTiers || []);
+   if (!tiers.some(t => Number(t && t.rate) > 0)) return '';
+   const name = String(promo.name || '').trim() || 'คอมโบ';
+   const who = this.remarkTierText(promo);
+   const end = this.fmtDate(promo.dateEnd || '');
+   return 'คอมโบ ' + name + (who ? ' (' + who + ')' : '') + (end ? ' มีผลถึง ' + end : '');
+ },
+ cartHasNoComboItem() {
+   return (this.cart || []).some(it => this.isNoComboItem(it));
+ },
+ remarkNoComboLine() {
+   const codes = [];
+   (this.cart || []).forEach(it => {
+     if (!this.isNoComboItem(it)) return;
+     const c = String(it.code || '').split('.')[0];
+     if (c && codes.indexOf(c) < 0) codes.push(c);
+   });
+   return codes.join(', ') + ' ไม่ร่วมส่วนลดคอมโบและส่วนลดอื่น';
+ },
  racAs35GiftLines() {
    return [
      '· เมื่อซื้อ RAC 2 เครื่องขึ้นไป แถมเครื่องฟอกอากาศ AS35GGW10.ATH (จำกัด 100 สิทธิ์ · ไม่ร่วม ARTCOOL Buy 1 Get 1)',
@@ -5008,6 +5036,8 @@ function lgCalculator() {
    return t.indexOf('ซื้อ RAC 2 เครื่องขึ้นไป') >= 0 && t.indexOf('AS35GGW10.ATH') >= 0;
  },
  cartHasRacAs35Gift() {
+   // ปิด 2026-12-02: โปร RAC 2 เครื่องแถม AS35 ไม่มีในเอกสารโปร ธ.ค. — เปิดใหม่ (ลบบรรทัดนี้) เมื่อโปรกลับมา
+   if (!this.racAs35PromoOn) return false;
    const codes = {
      'SAQ11A.S11': 1, 'SAQ13A.S11': 1, 'SAQ18B.S21': 1, 'SAQ24B.S21': 1,
      'SIQ11B.S01': 1, 'SIQ13B.S01': 1, 'SIQ18B.S11': 1, 'SIQ24B.S11': 1
