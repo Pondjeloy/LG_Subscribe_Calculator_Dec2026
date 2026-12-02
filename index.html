@@ -1283,6 +1283,29 @@
     .rd-sheet #rd-addrow{flex-wrap:nowrap;gap:10px}
     .rd-sheet #rd-addrow .btn-primary{flex:1;white-space:nowrap;padding-left:14px;padding-right:14px}
   }
+
+  /* cart popup 2026-12-02: รายการสินค้า opens as a popup from the floating cart button */
+  .rd-cart-sheet{position:fixed;z-index:61;left:50%;top:50%;transform:translate(-50%,-50%);width:min(760px,calc(100% - 40px));max-height:calc(100dvh - 48px);margin:0!important;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:24px 24px 0!important}
+  .rd-cart-foot{position:sticky;bottom:0;z-index:3;display:flex;align-items:center;gap:12px;margin:16px -24px 0;padding:12px 24px calc(12px + env(safe-area-inset-bottom));background:rgba(255,255,255,.9);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-top:.5px solid rgba(0,0,0,.08)}
+  .rd-cart-foot>div{display:flex;flex-direction:column;line-height:1.25;min-width:0;flex:1}
+  .rd-cart-foot span{font-size:12px;color:var(--ink-2)}
+  .rd-cart-foot b{font-size:18px;font-weight:700;color:var(--ink)}
+  .rd-cart-foot button{flex:none;border:0;cursor:pointer;color:#fff;font-weight:600;font-size:15px;padding:12px 20px;border-radius:999px;background:linear-gradient(90deg,#7A0026,#C8102E);box-shadow:0 4px 14px rgba(200,16,46,.3)}
+  .rd-cartfab{position:fixed;right:24px;bottom:24px;z-index:52;display:flex;align-items:center;gap:10px;border:0;cursor:pointer;padding:12px 20px 12px 16px;border-radius:999px;color:#fff;font-weight:600;font-size:15px;background:linear-gradient(90deg,#7A0026,#C8102E);box-shadow:0 10px 30px rgba(165,0,52,.35)}
+  .rd-cartfab-n{display:inline-flex;align-items:center;justify-content:center;min-width:26px;height:26px;padding:0 7px;border-radius:999px;background:#fff;color:#C8102E;font-size:14px;font-weight:700}
+  .rd-cartfab:active,.rd-cart-foot button:active{transform:scale(.97)}
+  .rd-receipt-cartbtn{display:block;width:100%;margin:0 0 12px;padding:10px 14px;border-radius:999px;border:.5px solid rgba(0,0,0,.1);background:#f4f3f1;color:var(--ink);font-weight:600;cursor:pointer}
+  .rd-mbar-cart{background:rgba(255,255,255,.18);color:#fff;border:0;font-weight:600;padding:10px 14px;border-radius:999px;white-space:nowrap;cursor:pointer}
+  @media (max-width:1023px){.rd-cartfab{display:none!important}}
+  @media (max-width:640px){
+    .rd-cart-sheet{left:0;right:0;top:auto;bottom:0;transform:none;width:100%;max-height:92dvh;border-radius:24px 24px 0 0!important;padding:14px 16px 0!important}
+    .rd-cart-sheet::before{content:"";display:block;width:40px;height:5px;border-radius:9px;background:rgba(0,0,0,.18);margin:0 auto 8px}
+    .rd-cart-foot{margin:14px -16px 0;padding:10px 16px calc(10px + env(safe-area-inset-bottom))}
+    .rd-mbar{gap:8px!important}
+    .rd-cart-sheet h2 .text-sm{display:none}
+    .rd-cart-sheet h2+*,.rd-cart-sheet .justify-between>span.text-sm{white-space:nowrap}
+    .rd-mbar b{font-size:16px!important}
+  }
 </style>
 </head>
 <body>
@@ -1533,7 +1556,7 @@
  </section>
 
  <div class="rd-sheet-backdrop" x-show="hasModelSelected()" x-transition.opacity @click="rdCloseSheet()" x-cloak></div>
- <section class="card rd-stage rd-sheet" id="rd-stage" x-show="hasModelSelected()" x-transition.opacity x-cloak role="dialog" aria-modal="true" aria-label="เลือกแพ็คเกจ" @keydown.escape.window="rdCloseSheet()" x-effect="document.documentElement.classList.toggle('rd-noscroll', hasModelSelected())">
+ <section class="card rd-stage rd-sheet" id="rd-stage" x-show="hasModelSelected()" x-transition.opacity x-cloak role="dialog" aria-modal="true" aria-label="เลือกแพ็คเกจ" @keydown.escape.window="rdCloseSheet()" x-effect="document.documentElement.classList.toggle('rd-noscroll', hasModelSelected() || (rdCartOpen && cart.length > 0))">
   <button type="button" class="rd-sheet-close" @click="rdCloseSheet()" aria-label="ปิด">×</button>
   <div class="rd-stage-top">
    <div class="rd-stage-img"><img :src="rdFit(modelImage())" :alt="currentModel()?.name || ''" x-show="modelImage()" @error="if (!$el.dataset.fb) { $el.dataset.fb = '1'; $el.src = $el.src.replace('/products-fit/', '/products/'); }" /></div>
@@ -1766,9 +1789,11 @@
  </div>
  
  </section>
-<!-- Cart -->
- <section class="card p-6">
- <div class="flex items-center justify-between mb-4">
+<!-- Cart (popup) -->
+ <div class="rd-sheet-backdrop" x-show="rdCartOpen && cart.length > 0" x-transition.opacity @click="rdCartOpen = false" x-cloak></div>
+ <section class="card p-6 rd-cart-sheet" id="rd-cart" x-show="rdCartOpen && cart.length > 0" x-transition.opacity x-cloak role="dialog" aria-modal="true" aria-label="รายการสินค้า" @keydown.escape.window="rdCartOpen = false" x-effect="if (!cart.length) rdCartOpen = false; document.documentElement.classList.toggle('rd-noscroll', (rdCartOpen && cart.length > 0) || hasModelSelected())">
+ <button type="button" class="rd-sheet-close" @click="rdCartOpen = false" aria-label="ปิด">×</button>
+ <div class="flex items-center justify-between mb-4" style="padding-right:44px">
  <div class="flex items-center gap-3">
  <span class="section-num">03 /</span>
  <h2 class="font-display font-bold text-lg">รายการสินค้า <span class="text-gray-400 font-normal text-sm">/ Order Summary</span></h2>
@@ -1824,6 +1849,10 @@
  </div>
  </div>
  </template>
+ </div>
+ <div class="rd-cart-foot">
+  <div><span>ต่อเดือน (สุทธิ)</span><b x-text="'฿' + netMonthly().toLocaleString()"></b></div>
+  <button type="button" @click="rdCartOpen = false">+ เลือกสินค้าต่อ</button>
  </div>
  </section>
 
@@ -1924,6 +1953,7 @@
 
  <div class="card p-6 rd-receipt" id="rd-summary">
  <h3 class="rd-receipt-title">สรุปยอด<span x-show="cart.length" x-text="cart.length + ' ชิ้น'"></span></h3>
+ <button type="button" class="rd-receipt-cartbtn" x-show="cart.length > 0" @click="rdCartOpen = true">ดู / แก้ไขรายการสินค้า</button>
 
  <div x-show="cart.length === 0" class="text-sm text-gray-400 text-center" style="padding:24px 0"> ยังไม่มีสินค้า
  </div>
@@ -2205,8 +2235,13 @@
  <div class="rd-mbar" x-show="calculatorMode === 'normal' && cart.length > 0" x-cloak>
   <div><span>จ่ายครั้งแรก</span><b x-text="'฿' + fmtMoney(firstPaymentTotal())"></b></div>
   <div><span>ต่อเดือน (สุทธิ)</span><b x-text="'฿' + netMonthly().toLocaleString()"></b></div>
+  <button type="button" class="rd-mbar-cart" @click="rdCartOpen = true" x-text="'รายการ ' + cart.length"></button>
   <a href="#rd-summary" class="rd-mbar-btn">ดูสรุป</a>
  </div>
+ <!-- RD: desktop floating cart button → opens รายการสินค้า popup -->
+ <button type="button" class="rd-cartfab" x-show="calculatorMode === 'normal' && cart.length > 0 && !rdCartOpen && !hasModelSelected()" x-transition.opacity x-cloak @click="rdCartOpen = true">
+  <span class="rd-cartfab-n" x-text="cart.length"></span><span>ดูรายการสินค้า</span>
+ </button>
 <footer class="app-footer">
     <div class="max-w-7xl px-6 app-footer-inner">
       <span class="app-footer-ver" x-text="buildVersion"></span>
@@ -2406,7 +2441,7 @@ function lgCalculator() {
  compareB: { term: '5Y', serviceType: 'Visit', modelIndices: [] },
  cart: [],
  toast: { show: false, msg: '' },
- buildVersion: '2026.12.02-v1',
+ buildVersion: '2026.12.02-v2',
  summaryAudience: 'product',
  summaryAudienceLabel() {
  return {general:'แบบทั่วไป', credit:'แบบบัตรเครดิต', account:'แบบหักบัญชีอัตโนมัติ', product:'เฉพาะสินค้าและราคา'}[this.summaryAudience] || 'แบบทั่วไป';
@@ -2492,6 +2527,7 @@ function lgCalculator() {
  rdDetailTab: 'bills',
  rdQuery: '',
  rdCatOpen: false,
+ rdCartOpen: false,
  rdTiles() {
    const q = String(this.rdQuery || '').trim().toLowerCase();
    const cats = q ? this.categoryList : (this.picker.category ? [this.picker.category] : []);
