@@ -1267,6 +1267,22 @@
     .rd-addbar.rd-addbar-up{bottom:84px}
     .toast{bottom:150px}
   }
+
+  /* popup sheet 2026-12-02: pick a product → plans open in a popup (no scrolling down/up) */
+  .rd-sheet-backdrop{position:fixed;inset:0;z-index:60;background:rgba(20,10,10,.42);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+  .rd-stage.rd-sheet{position:fixed;z-index:61;left:50%;top:50%;transform:translate(-50%,-50%);width:min(1000px,calc(100% - 40px));max-height:calc(100dvh - 48px);margin:0!important;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:24px 24px 0;scroll-margin-top:0}
+  .rd-sheet-close{position:sticky;top:0;float:right;z-index:3;margin:-8px -8px 0 0;width:40px;height:40px;border:0;border-radius:999px;cursor:pointer;font-size:22px;line-height:1;color:var(--ink);background:rgba(240,238,236,.92);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 1px 4px rgba(0,0,0,.12)}
+  .rd-sheet-close:active{transform:scale(.94)}
+  .rd-sheet #rd-addrow{position:sticky;bottom:0;z-index:3;margin:16px -24px 0!important;padding:12px 24px calc(12px + env(safe-area-inset-bottom));background:rgba(255,255,255,.9);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-top:.5px solid rgba(0,0,0,.08)}
+  .rd-sheet #rd-addrow .btn-primary{border-radius:999px;background:linear-gradient(90deg,#7A0026,#C8102E);border:0}
+  html.rd-noscroll,html.rd-noscroll body{overflow:hidden}
+  @media (max-width:640px){
+    .rd-stage.rd-sheet{left:0;right:0;top:auto;bottom:0;transform:none;width:100%;max-height:92dvh;border-radius:24px 24px 0 0!important;padding:14px 16px 0}
+    .rd-stage.rd-sheet::before{content:"";display:block;width:40px;height:5px;border-radius:9px;background:rgba(0,0,0,.18);margin:0 auto 8px}
+    .rd-sheet #rd-addrow{margin:14px -16px 0!important;padding:10px 16px calc(10px + env(safe-area-inset-bottom))}
+    .rd-sheet #rd-addrow{flex-wrap:nowrap;gap:10px}
+    .rd-sheet #rd-addrow .btn-primary{flex:1;white-space:nowrap;padding-left:14px;padding-right:14px}
+  }
 </style>
 </head>
 <body>
@@ -1516,7 +1532,9 @@
   </div>
  </section>
 
- <section class="card rd-stage" id="rd-stage" x-show="hasModelSelected()">
+ <div class="rd-sheet-backdrop" x-show="hasModelSelected()" x-transition.opacity @click="rdCloseSheet()" x-cloak></div>
+ <section class="card rd-stage rd-sheet" id="rd-stage" x-show="hasModelSelected()" x-transition.opacity x-cloak role="dialog" aria-modal="true" aria-label="เลือกแพ็คเกจ" @keydown.escape.window="rdCloseSheet()" x-effect="document.documentElement.classList.toggle('rd-noscroll', hasModelSelected())">
+  <button type="button" class="rd-sheet-close" @click="rdCloseSheet()" aria-label="ปิด">×</button>
   <div class="rd-stage-top">
    <div class="rd-stage-img"><img :src="rdFit(modelImage())" :alt="currentModel()?.name || ''" x-show="modelImage()" @error="if (!$el.dataset.fb) { $el.dataset.fb = '1'; $el.src = $el.src.replace('/products-fit/', '/products/'); }" /></div>
    <div class="rd-stage-meta">
@@ -2171,7 +2189,7 @@
  
   
  <!-- RD: floating add-to-cart bar (2026-11-29) -->
- <div class="rd-addbar" :class="cart.length > 0 ? 'rd-addbar-up' : ''" x-show="calculatorMode === 'normal' && hasModelSelected() && picker.plan !== '' && !addRowInView" x-transition.opacity x-cloak>
+ <div class="rd-addbar" :class="cart.length > 0 ? 'rd-addbar-up' : ''" x-show="false && calculatorMode === 'normal' && hasModelSelected() && picker.plan !== '' && !addRowInView" x-transition.opacity x-cloak>
   <div class="rd-addbar-info">
    <b x-text="currentModel()?.code || ''"></b>
    <span x-text="(() => { const p = currentModel()?.plans?.[picker.plan]; if (!p) return ''; return termYearsOnly(p) + ' · ' + serviceTypeTag(p.serviceType) + ' · ฿' + (p.outright ? p.advancePayment : p.effectiveMonthly).toLocaleString() + (p.outright ? '' : '/ด.'); })()"></span>
@@ -2520,8 +2538,13 @@ function lgCalculator() {
    this.onModelChange();
    this.$nextTick(() => {
      const el = document.getElementById('rd-stage');
-     if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+     if (el) el.scrollTop = 0;
    });
+ },
+ rdCloseSheet() {
+   if (!this.hasModelSelected()) return;
+   this.picker.model = ''; this.picker.plan = ''; this.picker.qty = 1;
+   this.showComparePlans = false;
  },
  rdStrip() {
    const r = this.cartBillRangeTotals();
