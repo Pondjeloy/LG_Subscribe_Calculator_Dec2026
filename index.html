@@ -1333,6 +1333,27 @@
     .rd-sumbar-btn:focus-visible{outline:2px solid #fff;outline-offset:2px}
     .sticky-summary>.rd-notes{order:3}
   }
+  /* smooth popup 2026-12-02: GPU-only (opacity + translate/scale), no scrollbar jump, no full-page blur */
+  html{scrollbar-gutter:stable}
+  .rd-sheet-backdrop{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:rgba(20,10,10,.45)!important}
+  .rd-stage.rd-sheet{will-change:opacity,translate,scale;backface-visibility:hidden}
+  .rd-fade-in{transition:opacity .26s ease-out}
+  .rd-fade-out{transition:opacity .22s ease-in}
+  .rd-fade-from{opacity:0}
+  .rd-fade-to{opacity:1}
+  .rd-sheet-in{transition:opacity .22s ease-out,translate .34s cubic-bezier(.22,1,.36,1),scale .34s cubic-bezier(.22,1,.36,1)}
+  .rd-sheet-out{transition:opacity .2s ease-in,translate .22s cubic-bezier(.4,0,1,1),scale .22s cubic-bezier(.4,0,1,1)}
+  .rd-sheet-from{opacity:0;translate:0 18px;scale:.97}
+  .rd-sheet-to{opacity:1;translate:0 0;scale:1}
+  @media (max-width:640px){
+    .rd-sheet-in{transition:translate .38s cubic-bezier(.22,1,.36,1)}
+    .rd-sheet-out{transition:translate .24s cubic-bezier(.4,0,1,1)}
+    .rd-sheet-from{opacity:1;translate:0 100%;scale:1}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .rd-sheet-in,.rd-sheet-out{transition:opacity .15s linear}
+    .rd-sheet-from{translate:0 0;scale:1;opacity:0}
+  }
 </style>
 </head>
 <body>
@@ -1582,8 +1603,8 @@
   </div>
  </section>
 
- <div class="rd-sheet-backdrop" x-show="hasModelSelected()" x-transition.opacity @click="rdCloseSheet()" x-cloak></div>
- <section class="card rd-stage rd-sheet" id="rd-stage" x-show="hasModelSelected()" x-transition.opacity x-cloak role="dialog" aria-modal="true" aria-label="เลือกแพ็คเกจ" @keydown.escape.window="rdCloseSheet()" x-effect="document.documentElement.classList.toggle('rd-noscroll', hasModelSelected())">
+ <div class="rd-sheet-backdrop" x-show="rdSheetOpen && hasModelSelected()" x-transition:enter="rd-fade-in" x-transition:enter-start="rd-fade-from" x-transition:enter-end="rd-fade-to" x-transition:leave="rd-fade-out" x-transition:leave-start="rd-fade-to" x-transition:leave-end="rd-fade-from" @click="rdCloseSheet()" x-cloak></div>
+ <section class="card rd-stage rd-sheet" id="rd-stage" x-show="rdSheetOpen && hasModelSelected()" x-transition:enter="rd-sheet-in" x-transition:enter-start="rd-sheet-from" x-transition:enter-end="rd-sheet-to" x-transition:leave="rd-sheet-out" x-transition:leave-start="rd-sheet-to" x-transition:leave-end="rd-sheet-from" x-cloak role="dialog" aria-modal="true" aria-label="เลือกแพ็คเกจ" @keydown.escape.window="rdCloseSheet()" x-effect="document.documentElement.classList.toggle('rd-noscroll', rdSheetOpen && hasModelSelected())">
   <button type="button" class="rd-sheet-close" @click="rdCloseSheet()" aria-label="ปิด">×</button>
   <div class="rd-stage-top">
    <div class="rd-stage-img"><img :src="rdFit(modelImage())" :alt="currentModel()?.name || ''" x-show="modelImage()" @error="if (!$el.dataset.fb) { $el.dataset.fb = '1'; $el.src = $el.src.replace('/products-fit/', '/products/'); }" /></div>
@@ -2412,7 +2433,7 @@ function lgCalculator() {
  compareB: { term: '5Y', serviceType: 'Visit', modelIndices: [] },
  cart: [],
  toast: { show: false, msg: '' },
- buildVersion: '2026.12.02-v8',
+ buildVersion: '2026.12.02-v9',
  summaryAudience: 'product',
  summaryAudienceLabel() {
  return {general:'แบบทั่วไป', credit:'แบบบัตรเครดิต', account:'แบบหักบัญชีอัตโนมัติ', product:'เฉพาะสินค้าและราคา'}[this.summaryAudience] || 'แบบทั่วไป';
@@ -2536,22 +2557,29 @@ function lgCalculator() {
    this.picker.category = cat;
    this.onCategoryChange();
  },
+ rdSheetOpen: false,
+ rdSheetTimer: 0,
  rdPickModel(idx, cat) {
+   clearTimeout(this.rdSheetTimer);
    if (cat && this.picker.category !== cat) {
      this.picker.category = cat;
      this.onCategoryChange();
    }
    this.picker.model = String(idx);
    this.onModelChange();
+   this.rdSheetOpen = true;
    this.$nextTick(() => {
      const el = document.getElementById('rd-stage');
      if (el) el.scrollTop = 0;
    });
  },
  rdCloseSheet() {
-   if (!this.hasModelSelected()) return;
-   this.picker.model = ''; this.picker.plan = ''; this.picker.qty = 1;
-   this.showComparePlans = false;
+   // animate out first, clear the picked model after the leave transition (no content jump while closing)
+   const reset = () => { this.picker.model = ''; this.picker.plan = ''; this.picker.qty = 1; this.showComparePlans = false; };
+   clearTimeout(this.rdSheetTimer);
+   if (!this.rdSheetOpen) { if (this.hasModelSelected()) reset(); return; }
+   this.rdSheetOpen = false;
+   this.rdSheetTimer = setTimeout(() => { if (!this.rdSheetOpen) reset(); }, 260);
  },
  rdStrip() {
    const r = this.cartBillRangeTotals();
@@ -4062,7 +4090,7 @@ function lgCalculator() {
  });
  }
  this.showToast('เพิ่ม ' + m.code + (qty > 1 ? (' ×' + qty) : '') + ' เรียบร้อย');
- this.picker.model = ''; this.picker.plan = ''; this.picker.qty = 1;
+ this.rdCloseSheet();
  },
  removeFromCart(i) {
  this.cart.splice(i, 1);
