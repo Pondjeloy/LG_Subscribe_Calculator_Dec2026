@@ -2153,7 +2153,7 @@
 
   <div class="rd-sumbar" x-show="cart.length > 0" x-cloak>
   <div class="rd-sumbar-n"><span>ต่อเดือน (สุทธิ)</span><b x-text="'฿' + netMonthly().toLocaleString()"></b></div>
-  <button type="button" class="rd-sumbar-btn" @click="printQuotation('summary')">พิมพ์ใบสรุป</button>
+  <button type="button" class="rd-sumbar-btn" @click="exportQuotationImage('summary')">เซฟใบสรุป (รูป)</button>
   <button type="button" class="rd-sumbar-btn rd-sumbar-ghost" @click="copySummary()">คัดลอกข้อความ</button>
  </div>
 <div class="text-xs text-gray-500 leading-relaxed px-2 rd-notes">
@@ -2416,7 +2416,7 @@ function lgCalculator() {
  compareB: { term: '5Y', serviceType: 'Visit', modelIndices: [] },
  cart: [],
  toast: { show: false, msg: '' },
- buildVersion: '2026.12.02-v6',
+ buildVersion: '2026.12.02-v7',
  summaryAudience: 'product',
  summaryAudienceLabel() {
  return {general:'แบบทั่วไป', credit:'แบบบัตรเครดิต', account:'แบบหักบัญชีอัตโนมัติ', product:'เฉพาะสินค้าและราคา'}[this.summaryAudience] || 'แบบทั่วไป';
