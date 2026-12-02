@@ -2031,7 +2031,7 @@
  <div class="text-xs text-gray-500 mt-1" x-text="comboRate() > 0 ? 'หลังหักส่วนลดคอมโบ · ราคาหลังหมดโปร' : (hasPromoFirstMonths() ? 'ราคาหลังหมดโปร' : 'ราคา/เดือน ตลอดสัญญา')"></div>
  </div>
 
- <div class="summary-yellow-box mb-3" x-show="hasPromoFirstMonths()">
+ <div class="summary-yellow-box mb-3" x-show="false && hasPromoFirstMonths()"><!-- hidden 2026-12-02: user said not useful -->
  <div class="text-xs text-gray-600 uppercase tracking-wider mb-1">โปรช่วงต้นสัญญา</div>
  <div class="price-highlight text-2xl" x-text="'฿' + promoMonthly().toLocaleString() + ' / เดือน'"></div>
  <div class="text-xs text-gray-600 mt-1" x-text="promoDescription()"></div>
@@ -2416,7 +2416,7 @@ function lgCalculator() {
  compareB: { term: '5Y', serviceType: 'Visit', modelIndices: [] },
  cart: [],
  toast: { show: false, msg: '' },
- buildVersion: '2026.12.02-v5',
+ buildVersion: '2026.12.02-v6',
  summaryAudience: 'product',
  summaryAudienceLabel() {
  return {general:'แบบทั่วไป', credit:'แบบบัตรเครดิต', account:'แบบหักบัญชีอัตโนมัติ', product:'เฉพาะสินค้าและราคา'}[this.summaryAudience] || 'แบบทั่วไป';
