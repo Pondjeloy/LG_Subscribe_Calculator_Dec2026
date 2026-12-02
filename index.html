@@ -1312,46 +1312,27 @@
   .rd-sum-edit{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:8px}
   .rd-sum-del{border:0;cursor:pointer;padding:6px 14px;border-radius:999px;background:rgba(200,16,46,.1);color:#C8102E;font-weight:600;font-size:13px}
   .rd-sum-del:active{transform:scale(.96)}
-  /* 3-step flow 2026-12-02 v4: 1 เลือกสินค้า · 2 ดูราคา · 3 ส่งลูกค้า (same sections, shown per step) */
-  .rd-steps{display:flex;gap:4px;background:rgba(255,255,255,.16);border-radius:999px;padding:3px}
-  .rd-steps button{display:flex;align-items:center;gap:8px;border:0;background:none;color:rgba(255,255,255,.9);font:inherit;font-size:15px;font-weight:500;padding:7px 16px 7px 8px;border-radius:999px;cursor:pointer;white-space:nowrap;transition:background .3s,color .3s}
-  .rd-steps i{font-style:normal;display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:999px;background:rgba(255,255,255,.22);font-size:13px;font-weight:700}
-  .rd-steps button[aria-current=step]{background:#fff;color:#C8102E;font-weight:600}
-  .rd-steps button[aria-current=step] i{background:#C8102E;color:#fff}
-  .rd-steps button:disabled{opacity:.45;cursor:default}
-  .rd-steps button:focus-visible{outline:2px solid #fff;outline-offset:2px}
-  .rd-grid.rd-step-1,.rd-grid.rd-step-2,.rd-grid.rd-step-3{grid-template-columns:minmax(0,1fr)!important;padding-bottom:120px}
-  .rd-step-1>aside,.rd-step-1 .rd-details{display:none!important}
-  .rd-grid.rd-step-2,.rd-grid.rd-step-3{max-width:760px}
-  .rd-step-2 .shock-88-banner,.rd-step-2 .special-combo-banner,.rd-step-2 .rd-browser,
-  .rd-step-3 .rd-left,.rd-step-2 .quote-print-box,.rd-step-2 .rd-notes{display:none!important}
-  .rd-step-2>aside,.rd-step-3>aside{order:-1}
-  .rd-step-2 .sticky-summary,.rd-step-3 .sticky-summary{position:static}
-  .rd-step-3 #rd-summary>.rd-receipt-cartbtn,.rd-step-3 #rd-summary>div>*:not(.quote-print-box){display:none!important}
-  .rd-step-3 .quote-print-box{margin-top:0!important;background:#fff!important;border:0!important;padding:0!important}
-  .rd-details .rd-tabs{display:none}
-  .rd-details{padding:0!important;background:none!important;box-shadow:none!important;border:0!important}
-  .rd-flowbar{position:fixed;z-index:50;left:50%;bottom:16px;transform:translateX(-50%);width:min(760px,calc(100% - 20px));display:flex;align-items:center;gap:18px;padding:10px 10px 10px 18px;border-radius:999px;color:#fff;background:linear-gradient(90deg,rgba(122,0,38,.95),rgba(200,16,46,.95));-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 10px 30px rgba(165,0,52,.35);margin-bottom:env(safe-area-inset-bottom)}
-  .rd-flowbar>div{display:flex;flex-direction:column;line-height:1.2;min-width:0}
-  .rd-flowbar span{font-size:12px;color:rgba(255,255,255,.82)}
-  .rd-flowbar b{font-size:19px;font-weight:600;white-space:nowrap}
-  .rd-flow-next{margin-left:auto;border:0;cursor:pointer;background:#fff;color:#C8102E;font:inherit;font-weight:700;font-size:16px;padding:12px 22px;border-radius:999px;white-space:nowrap;box-shadow:0 2px 6px rgba(0,0,0,.15)}
-  .rd-flow-back{border:0;cursor:pointer;background:rgba(255,255,255,.18);color:#fff;font-size:24px;line-height:1;width:44px;height:44px;border-radius:999px;flex:none;margin-left:-8px}
-  .rd-flow-next:active,.rd-flow-back:active{transform:scale(.96)}
-  .rd-flow-next:focus-visible,.rd-flow-back:focus-visible{outline:2px solid #fff;outline-offset:2px}
-  @media (max-width:1023px){
-    .rd-top-inner .rd-steps{order:3;width:100%;justify-content:space-between}
-    .rd-steps button{flex:1;justify-content:center;padding:7px 6px;font-size:14px}
+  /* right column v5 2026-12-02: list always editable, column scrolls on its own, sticky actions */
+  .rd-sum-hint{font-size:12.5px;color:var(--muted);margin:-6px 0 10px}
+  .rd-sum-row{padding:10px 12px;border-radius:14px;background:#f4f3f1}
+  .rd-sum-edit{margin-top:8px}
+  .rd-sum-edit .qty-stepper{background:#fff}
+  .rd-sum-del{display:inline-flex;align-items:center;gap:5px;padding:7px 14px;font-size:13.5px}
+  .rd-sum-del:hover{background:#C8102E;color:#fff}
+  .rd-sum-del:focus-visible{outline:2px solid #C8102E;outline-offset:2px}
+  .rd-sumbar{display:none}
+  @media (min-width:1024px){
+    .sticky-summary{max-height:calc(100vh - 100px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;padding:0 6px 0 2px;margin:0 -6px 0 -2px}
+    .rd-sumbar{position:sticky;bottom:0;z-index:5;display:flex;align-items:center;gap:8px;padding:10px 10px 10px 16px;border-radius:20px;color:#fff;background:linear-gradient(90deg,rgba(122,0,38,.96),rgba(200,16,46,.96));-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 8px 24px rgba(165,0,52,.3)}
+    .rd-sumbar-n{display:flex;flex-direction:column;line-height:1.2;margin-right:auto;min-width:0}
+    .rd-sumbar-n span{font-size:11.5px;color:rgba(255,255,255,.82)}
+    .rd-sumbar-n b{font-size:18px;font-weight:600;white-space:nowrap}
+    .rd-sumbar-btn{border:0;cursor:pointer;background:#fff;color:#C8102E;font:inherit;font-weight:700;font-size:14px;padding:9px 14px;border-radius:999px;white-space:nowrap}
+    .rd-sumbar-ghost{background:rgba(255,255,255,.18);color:#fff}
+    .rd-sumbar-btn:active{transform:scale(.96)}
+    .rd-sumbar-btn:focus-visible{outline:2px solid #fff;outline-offset:2px}
+    .sticky-summary>.rd-notes{order:3}
   }
-  @media (max-width:640px){
-    .rd-flowbar{gap:10px;padding:8px 8px 8px 14px;bottom:10px}
-    .rd-flowbar .rd-flow-n{display:none}
-    header.rd-top{position:relative!important}
-    .rd-flowbar b{font-size:16px}
-    .rd-flow-next{padding:11px 16px;font-size:15px}
-    .rd-flow-back{width:38px;height:38px;margin-left:-6px}
-  }
-  @media (prefers-reduced-motion:reduce){.rd-steps button{transition:none}}
 </style>
 </head>
 <body>
@@ -1365,11 +1346,6 @@
    <div><div class="rd-brand-name">Subscribe Calculator</div>
    <div class="rd-brand-sub" x-text="isSpecialComboEffective() ? promoConfig.special.name : (promoConfig.normal.name || 'โปรเดือนปกติ')"></div></div>
   </div>
-  <nav class="rd-steps" aria-label="ขั้นตอน" x-show="calculatorMode === 'normal'">
-   <button type="button" :aria-current="rdStep === 1 ? 'step' : 'false'" @click="rdGo(1)"><i>1</i>เลือกสินค้า</button>
-   <button type="button" :aria-current="rdStep === 2 ? 'step' : 'false'" :disabled="!cart.length" @click="rdGo(2)"><i>2</i>ดูราคา</button>
-   <button type="button" :aria-current="rdStep === 3 ? 'step' : 'false'" :disabled="!cart.length" @click="rdGo(3)"><i>3</i>ส่งลูกค้า</button>
-  </nav>
   <div class="rd-switches">
    <div class="rd-seg" role="group" aria-label="โปรโมชั่น" x-show="tradeInActive() || calculatorMode === 'tradeIn'">
     <button type="button" :aria-pressed="calculatorMode === 'normal'" @click="calculatorMode='normal'">โปรปกติ</button>
@@ -1463,7 +1439,7 @@
   </template>
  </section>
 
-  <div x-show="calculatorMode === 'normal'" class="max-w-7xl px-6 py-8 grid grid-cols-1 lg-grid-main gap-8 rd-grid" :class="'rd-step-' + rdStep" x-effect="if (!cart.length && rdStep > 1) rdStep = 1">
+  <div x-show="calculatorMode === 'normal'" class="max-w-7xl px-6 py-8 grid grid-cols-1 lg-grid-main gap-8 rd-grid">
 
  <!-- LEFT -->
  <div class="space-y-6 rd-left">
@@ -1938,8 +1914,8 @@
  <div class="sticky-summary space-y-4">
 
  <div class="card p-6 rd-receipt" id="rd-summary">
- <h3 class="rd-receipt-title"><span class="rd-t" x-text="rdStep === 3 ? 'ส่งราคาให้ลูกค้า' : 'สรุปยอด'"></span><span x-show="cart.length" x-text="cart.length + ' ชิ้น'"></span></h3>
- <button type="button" class="rd-receipt-cartbtn" :class="rdCartOpen && 'is-on'" x-show="cart.length > 0" x-effect="if (!cart.length) rdCartOpen = false" @click="rdCartOpen = !rdCartOpen" x-text="rdCartOpen ? '✓ เสร็จสิ้นการแก้ไข' : 'ดู / แก้ไขรายการสินค้า'"></button>
+ <h3 class="rd-receipt-title">สรุปยอด<span x-show="cart.length" x-text="cart.length + ' ชิ้น'"></span></h3>
+ <p class="rd-sum-hint" x-show="cart.length > 0">กด − / + เพื่อแก้จำนวน หรือ ลบ เพื่อเอาสินค้าออก</p>
 
  <div x-show="cart.length === 0" class="text-sm text-gray-400 text-center" style="padding:24px 0"> ยังไม่มีสินค้า
  </div>
@@ -1947,7 +1923,7 @@
  <div x-show="cart.length > 0">
  <div class="space-y-2 mb-4 pb-4 border-b-line">
  <template x-for="(g, i) in quoteGroupedItems()" :key="'sum-' + quoteGroupKey(g.item) + '-' + i">
- <div class="rd-sum-row" :class="rdCartOpen && 'is-edit'"><div class="flex justify-between items-start gap-2 text-sm">
+ <div class="rd-sum-row"><div class="flex justify-between items-start gap-2 text-sm">
  <div class="flex-1 min-w-0">
  <div class="text-xs font-medium truncate">
  <span x-text="productTypeLabel(g.item)"></span>
@@ -1960,13 +1936,13 @@
  </div>
  <div class="text-right font-mono shrink-0" x-text="'฿' + (g.item.effectiveMonthly * g.qty).toLocaleString()"></div>
  </div>
- <div class="rd-sum-edit" x-show="rdCartOpen" x-transition.opacity>
+ <div class="rd-sum-edit">
   <div class="qty-stepper qty-sm">
    <button type="button" @click="setGroupQty(quoteGroupKey(g.item), g.qty - 1)" :disabled="g.qty <= 1" aria-label="ลดจำนวน">−</button>
    <input type="number" inputmode="numeric" min="1" max="9999" class="qty-val" :value="g.qty" @change="setGroupQty(quoteGroupKey(g.item), Math.max(1, Number($event.target.value)||1)); $event.target.value = g.qty" @focus="$event.target.select()" aria-label="จำนวน" />
    <button type="button" @click="setGroupQty(quoteGroupKey(g.item), g.qty + 1)" :disabled="g.qty >= 9999" aria-label="เพิ่มจำนวน">+</button>
   </div>
-  <button type="button" class="rd-sum-del" @click="setGroupQty(quoteGroupKey(g.item), 0)">ลบ</button>
+  <button type="button" class="rd-sum-del" @click="setGroupQty(quoteGroupKey(g.item), 0)" :aria-label="'ลบ ' + g.item.code"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path fill="currentColor" d="M9 3h6l1 2h4v2H4V5h4l1-2Zm-3 6h12l-1 12H7L6 9Zm4 2v8h2v-8h-2Zm4 0v8h2v-8h-2Z"/></svg>ลบ</button>
  </div></div>
  </template>
  </div>
@@ -2175,7 +2151,12 @@
  </div>
  </div>
 
- <div class="text-xs text-gray-500 leading-relaxed px-2 rd-notes">
+  <div class="rd-sumbar" x-show="cart.length > 0" x-cloak>
+  <div class="rd-sumbar-n"><span>ต่อเดือน (สุทธิ)</span><b x-text="'฿' + netMonthly().toLocaleString()"></b></div>
+  <button type="button" class="rd-sumbar-btn" @click="printQuotation('summary')">พิมพ์ใบสรุป</button>
+  <button type="button" class="rd-sumbar-btn rd-sumbar-ghost" @click="copySummary()">คัดลอกข้อความ</button>
+ </div>
+<div class="text-xs text-gray-500 leading-relaxed px-2 rd-notes">
  <p class="mb-1"><strong>หมายเหตุ:</strong></p>
  <ol style="list-style:decimal;padding-left:18px;line-height:1.7">
  <li>ราคานี้คำนวณจาก Price list ธ.ค. (LGETH 30 พ.ย. 2569) · โปรโมชันตั้งแต่ 1–31 ธ.ค. 2569 · คอมโบ Special Combo Promotion 10% (ใหม่ 2+ / เดิม 1+) 8–31 ธ.ค. 2569 · STAGE301 ราคา 199/เดือน ไม่ร่วมส่วนลดอื่น</li>
@@ -2225,20 +2206,11 @@
   </div>
   <button type="button" class="rd-addbar-btn" @click="addToCart()">+ เพิ่มเข้ารายการ</button>
  </div>
- <!-- RD: step flow bar (2026-12-02 v4) -->
- <div class="rd-flowbar" x-show="calculatorMode === 'normal' && cart.length > 0 && !hasModelSelected()" x-transition.opacity x-cloak>
-  <button type="button" class="rd-flow-back" x-show="rdStep > 1" @click="rdGo(rdStep - 1)" aria-label="ย้อนกลับ">‹</button>
-  <div class="rd-flow-n"><span>รายการ</span><b x-text="cart.length + ' ชิ้น'"></b></div>
-  <div><span>จ่ายครั้งแรก</span><b x-text="'฿' + fmtMoney(firstPaymentTotal())"></b></div>
-  <div><span>ต่อเดือน</span><b x-text="'฿' + netMonthly().toLocaleString()"></b></div>
-  <button type="button" class="rd-flow-next" x-show="rdStep === 1" @click="rdGo(2)">ดูราคา ›</button>
-  <button type="button" class="rd-flow-next" x-show="rdStep === 2" @click="rdGo(3)">ส่งลูกค้า ›</button>
-  <button type="button" class="rd-flow-next rd-flow-alt" x-show="rdStep === 3" @click="rdGo(1)">+ เพิ่มสินค้า</button>
- </div>
- <div class="rd-mbar" x-show="false" x-cloak>
+ <!-- RD: mobile summary bar -->
+ <div class="rd-mbar" x-show="calculatorMode === 'normal' && cart.length > 0" x-cloak>
   <div><span>จ่ายครั้งแรก</span><b x-text="'฿' + fmtMoney(firstPaymentTotal())"></b></div>
   <div><span>ต่อเดือน (สุทธิ)</span><b x-text="'฿' + netMonthly().toLocaleString()"></b></div>
-  <button type="button" class="rd-mbar-cart" @click="rdCartOpen = true; document.getElementById('rd-summary').scrollIntoView({behavior:'smooth',block:'start'})" x-text="'รายการ ' + cart.length"></button>
+  <button type="button" class="rd-mbar-cart" @click="document.getElementById('rd-summary').scrollIntoView({behavior:'smooth',block:'start'})" x-text="'รายการ ' + cart.length"></button>
   <a href="#rd-summary" class="rd-mbar-btn">ดูสรุป</a>
  </div>
  <!-- RD: desktop floating cart button → jumps to สรุปยอด and opens inline edit -->
@@ -2444,7 +2416,7 @@ function lgCalculator() {
  compareB: { term: '5Y', serviceType: 'Visit', modelIndices: [] },
  cart: [],
  toast: { show: false, msg: '' },
- buildVersion: '2026.12.02-v4',
+ buildVersion: '2026.12.02-v5',
  summaryAudience: 'product',
  summaryAudienceLabel() {
  return {general:'แบบทั่วไป', credit:'แบบบัตรเครดิต', account:'แบบหักบัญชีอัตโนมัติ', product:'เฉพาะสินค้าและราคา'}[this.summaryAudience] || 'แบบทั่วไป';
@@ -2527,9 +2499,7 @@ function lgCalculator() {
  return v !== '' && v !== null && v !== undefined;
  },
  rdTab: 'ranges',
- rdDetailTab: 'care',
- rdStep: 1,
- rdGo(n) { if (n > 1 && !this.cart.length) return; this.rdStep = n; this.rdCartOpen = false; window.scrollTo({ top: 0, behavior: 'smooth' }); },
+ rdDetailTab: 'bills',
  rdQuery: '',
  rdCatOpen: false,
  rdCartOpen: false,
