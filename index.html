@@ -2433,7 +2433,7 @@ function lgCalculator() {
  compareB: { term: '5Y', serviceType: 'Visit', modelIndices: [] },
  cart: [],
  toast: { show: false, msg: '' },
- buildVersion: '2026.12.02-v9',
+ buildVersion: '2026.12.04-v1',
  summaryAudience: 'product',
  summaryAudienceLabel() {
  return {general:'แบบทั่วไป', credit:'แบบบัตรเครดิต', account:'แบบหักบัญชีอัตโนมัติ', product:'เฉพาะสินค้าและราคา'}[this.summaryAudience] || 'แบบทั่วไป';
@@ -3402,6 +3402,18 @@ function lgCalculator() {
  self: { title:'บำรุงรักษาด้วยตัวเอง', items:[
  {label:'จัดส่งน้ำยาล้างเครื่องซักผ้า', freq:'ทุก 12 เดือน'},
  {label:'จัดส่งตัวกรองสิ่งสกปรก', freq:'เมื่อครบ 36 เดือน'}
+ ]},
+ // FX1414S2KA / FX1414R2KA — ปรับรอบบริการ 6 เดือน (New Model ธ.ค. 2569 หน้า 23)
+ fx1414Visit: { title:'บริการดูแลเครื่องซักผ้าฝาหน้า (FX1414 รอบ 6 เดือน)', items:[
+ {label:'ตรวจเช็คการทำงาน', freq:'ทุก 6 เดือน'},
+ {label:'ฆ่าเชื้อด้วยพลังไอน้ำร้อน', freq:'ทุก 6 เดือน'},
+ {label:'ทำความสะอาดภายนอกและภายใน', freq:'ทุก 6 เดือน'},
+ {label:'จัดส่งตัวกรองสิ่งสกปรก', freq:'เมื่อครบ 36 และ 72 เดือน'},
+ {label:'ถอดและทำความสะอาดโดยแยกชิ้นส่วน', freq:'เมื่อครบ 36 และ 72 เดือน'}
+ ]},
+ fx1414Self: { title:'บำรุงรักษาด้วยตัวเอง (FX1414 รอบ 6 เดือน)', items:[
+ {label:'จัดส่งน้ำยาล้างเครื่องซักผ้า', freq:'ทุก 6 เดือน'},
+ {label:'จัดส่งตัวกรองสิ่งสกปรก', freq:'เมื่อครบ 36 และ 72 เดือน'}
  ]}
  },
  'เครื่องซักผ้า Top Load': {
@@ -5246,7 +5258,9 @@ function lgCalculator() {
  } else if (cat === 'Wash Tower') {
  info = this.serviceInfo['Wash Tower'][st] || this.serviceInfo['Wash Tower'].visit;
  } else if (cat === 'เครื่องซักผ้า Front Load') {
- info = this.serviceInfo['เครื่องซักผ้า Front Load'][st] || this.serviceInfo['เครื่องซักผ้า Front Load'].visit;
+ const fl = this.serviceInfo['เครื่องซักผ้า Front Load'];
+ if (String(item.code || '').toUpperCase().includes('FX1414')) info = (st === 'self' ? fl.fx1414Self : fl.fx1414Visit);
+ else info = fl[st] || fl.visit;
  } else if (cat === 'เครื่องซักผ้า Top Load') {
  info = this.serviceInfo['เครื่องซักผ้า Top Load'][st] || this.serviceInfo['เครื่องซักผ้า Top Load'].visit;
  } else if (cat === 'เครื่องอบผ้า / Styler / ล้างจาน') {
@@ -5348,7 +5362,11 @@ function lgCalculator() {
    // Wash Tower
    if (cat === 'Wash Tower') return { page: '08', dual: true };
    // ซักผ้า
-   if (cat === 'เครื่องซักผ้า Front Load') return { page: '09', dual: true };
+   if (cat === 'เครื่องซักผ้า Front Load') {
+     // FX1414S2KA / FX1414R2KA (ธ.ค. 2569) ปรับรอบบริการ 6 เดือน — หน้า Care ใหม่
+     if (code.includes('FX1414')) return { page: '09n', dual: true };
+     return { page: '09', dual: true };
+   }
    if (cat === 'เครื่องซักผ้า Top Load') return { page: '10', dual: true };
    // อบผ้า / Styler / ล้างจาน
    if (cat === 'เครื่องอบผ้า / Styler / ล้างจาน') {
