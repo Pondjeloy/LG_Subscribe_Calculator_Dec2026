@@ -1036,10 +1036,10 @@
 function lgApply(){
   return {
     ready:false,
-    buildVersion:'2026.08.24-v1-apply',
+    buildVersion:'2026.12.06-v1-apply',
     products:[], categories:[],
-    promo:{name:'August Combo', dateStart:'2569-08-01', dateEnd:'2569-08-31'},
-    special:{start:'2569-08-15', end:'2569-08-24', rate:15},
+    promo:{name:'Special Combo Promotion 10%', dateStart:'2569-12-01', dateEnd:'2569-12-31'},
+    special:{name:'SUBSCRIBE DAY Year-End Special 15%', start:'2569-11-30', end:'2569-12-07', rate:15},
     lineUrl:'https://lin.ee/RIw7X1w',
     epId:'', epName:'',
     page:'home',
@@ -1069,6 +1069,7 @@ function lgApply(){
         this.products = data.products || [];
         this.categories = data.categories || [];
         this.promo = data.promo || this.promo;
+        if(data.special && data.special.start && data.special.end) this.special = data.special;
         if(data.lineUrl) this.lineUrl = data.lineUrl;
         this.ready = true;
       }catch(e){
@@ -1124,7 +1125,7 @@ function lgApply(){
       this.cd = {d:z(d), h:z(h), m:z(m), s:z(s)};
     },
     heroLine(){
-      if(this.specialOn()) return 'Birthday Combo 15% ถึง 24 ส.ค. 2569 · เลือกสินค้าเองแล้วกรอกสมัครได้เลย';
+      if(this.specialOn()) return (this.special.name || ('Special Combo ' + (this.special.rate || 15) + '%')) + ' ถึง ' + (this.special.end || '') + ' · เลือกสินค้าเองแล้วกรอกสมัครได้เลย';
       return 'จัดชุด Subscribe แล้วกรอกชื่อ นามสกุล เบอร์ ที่อยู่ติดตั้ง ส่งใบสมัครได้เลย';
     },
     promoLabel(){
