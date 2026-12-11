@@ -1,5 +1,5 @@
 {
-  "version": "2026.12.04-v2",
+  "version": "2026.12.11-v1",
   "promo": {
     "name": "Special Combo Promotion 10%",
     "dateStart": "2569-12-01",
@@ -7,8 +7,8 @@
   },
   "special": {
     "name": "SUBSCRIBE DAY Year-End Special 15%",
-    "start": "2569-11-30",
-    "end": "2569-12-07",
+    "start": "2569-12-11",
+    "end": "2569-12-20",
     "rate": 15
   },
   "lineUrl": "https://lin.ee/RIw7X1w",

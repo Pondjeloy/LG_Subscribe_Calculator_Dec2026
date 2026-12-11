@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- LG Subscribe Calculator build 2026.12.01-v1 (redesign: product tiles, iOS UI, value-sorted cart) · โปรธันวาคม 2569 · ใบเสนอราคาใช้ฟอนต์เดียวกับเครื่องคิดเลข -->
+<!-- LG Subscribe Calculator build 2026.12.11-v1 (redesign: product tiles, iOS UI, value-sorted cart) · โปรธันวาคม 2569 · ใบเสนอราคาใช้ฟอนต์เดียวกับเครื่องคิดเลข -->
 <html lang="th">
 <head>
 <meta charset="UTF-8" />
@@ -1477,7 +1477,7 @@
  </div>
  </section>
 
- <!-- Combo banner · ธ.ค. 2569: SUBSCRIBE DAY Year-End Special 15% ถึง 7 ธ.ค. → Special Combo Promotion 10% 8–31 ธ.ค. -->
+ <!-- Combo banner · ธ.ค. 2569: SUBSCRIBE DAY Special Combo Promotion 10% 1–31 ธ.ค. · SUBSCRIBE DAY Year-End Special 15% 11–20 ธ.ค. -->
  <section class="special-combo-banner" :class="(specialCombo && hasSpecialComboConfigured()) ? 'active' : ''">
  <div class="special-combo-glow"></div>
  <div style="position:relative;z-index:2">
@@ -2256,12 +2256,12 @@ function lgCalculator() {
  existTiers: [ {min:1, rate:10} ],
  waterRate: 0
  },
- // SUBSCRIBE DAY Year-End Special 15% (ต่อโปร) 30 พ.ย.–7 ธ.ค. 2569 · user แจ้ง 30 พ.ย. · ใหม่ 2+ / เดิม 1+ · (รอบก่อน 21–29 พ.ย.)
+ // HAPPY SUBSCRIBE DAY Year-End Special 15% 11–20 ธ.ค. 2569 · user แจ้ง 11 ธ.ค. · (รอบก่อน 30 พ.ย.–7 ธ.ค., 21–29 พ.ย.) · · ใหม่ 2+ / เดิม 1+ · (รอบก่อน 21–29 พ.ย.)
  special: {
  name: 'SUBSCRIBE DAY Year-End Special 15%',
- dateStart: '2569-11-30',
- dateEnd: '2569-12-07',
- note: 'ส่งท้ายปี · ลูกค้าเดิม 1 เครื่องขึ้นไป / ลูกค้าใหม่ 2 เครื่องขึ้นไป ลด 15% · 30 พ.ย. – 7 ธ.ค. 2569',
+ dateStart: '2569-12-11',
+ dateEnd: '2569-12-20',
+ note: 'ส่งท้ายปี · ลูกค้าเดิม 1 เครื่องขึ้นไป / ลูกค้าใหม่ 2 เครื่องขึ้นไป ลด 15% · 11 – 20 ธ.ค. 2569',
  newTiers: [ {min:2, rate:15} ],
  existTiers: [ {min:1, rate:15} ],
  waterRate: 0
@@ -2429,7 +2429,7 @@ function lgCalculator() {
  compareB: { term: '5Y', serviceType: 'Visit', modelIndices: [] },
  cart: [],
  toast: { show: false, msg: '' },
- buildVersion: '2026.12.04-v2',
+ buildVersion: '2026.12.11-v1',
  summaryAudience: 'product',
  summaryAudienceLabel() {
  return {general:'แบบทั่วไป', credit:'แบบบัตรเครดิต', account:'แบบหักบัญชีอัตโนมัติ', product:'เฉพาะสินค้าและราคา'}[this.summaryAudience] || 'แบบทั่วไป';
@@ -3803,9 +3803,9 @@ function lgCalculator() {
  },
  special: {
  name: 'SUBSCRIBE DAY Year-End Special 15%',
- dateStart: '2569-11-30',
- dateEnd: '2569-12-07',
- note: 'ส่งท้ายปี · ลูกค้าเดิม 1 เครื่องขึ้นไป / ลูกค้าใหม่ 2 เครื่องขึ้นไป ลด 15% · 30 พ.ย. – 7 ธ.ค. 2569',
+ dateStart: '2569-12-11',
+ dateEnd: '2569-12-20',
+ note: 'ส่งท้ายปี · ลูกค้าเดิม 1 เครื่องขึ้นไป / ลูกค้าใหม่ 2 เครื่องขึ้นไป ลด 15% · 11 – 20 ธ.ค. 2569',
  newTiers: [ {min:2, rate:15} ],
  existTiers: [ {min:1, rate:15} ],
  waterRate: 0
