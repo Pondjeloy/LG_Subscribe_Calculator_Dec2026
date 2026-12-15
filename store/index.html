@@ -64,7 +64,7 @@
   }
   .topbar-inner{
     display:flex; align-items:center; gap:12px;
-    min-height:56px; padding:10px 0;
+    min-height:56px; padding-block:10px;
   }
   .brand{display:flex; align-items:center; gap:10px; min-width:0}
   .brand-mark{
@@ -202,13 +202,13 @@
   .card-name{
     font-size:13px; font-weight:700; line-height:1.35;
     min-height:2.6em;
-    display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;
+    overflow-wrap:anywhere;
   }
   .card-code{
     font-size:10.5px; color:#aeaeb2; font-family:ui-monospace,Consolas,monospace;
     white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
   }
-  .price-row{display:flex; align-items:baseline; gap:4px; flex-wrap:wrap; margin-top:6px}
+  .price-row{display:flex; align-items:baseline; gap:4px; flex-wrap:wrap; margin-top:auto; padding-top:6px}
   .price-now{font-size:15px; font-weight:800; color:var(--lg); letter-spacing:-.02em}
   .price-unit{font-size:11px; color:var(--muted)}
   .price-was{font-size:11px; color:#aeaeb2; text-decoration:line-through}
@@ -347,10 +347,23 @@
   /* —— Breakpoints —— */
   /* มือถือแคบ */
   @media (max-width:599px){
-    :root{ --side:100px; --gap:8px; --pad:12px; --img-h:108px; --cols:2; }
+    :root{ --gap:10px; --pad:12px; --img-h:clamp(118px,34vw,160px); --cols:2; }
+    .shop-layout{grid-template-columns:minmax(0,1fr);gap:12px;margin-top:10px}
+    .side-nav{
+      top:calc(62px + var(--safe-t));z-index:10;padding:6px 0;background:var(--bg);
+      border-radius:0;box-shadow:none;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;
+    }
+    .side-nav-list{flex-direction:row;gap:6px;width:max-content}
     .side-nav-title{display:none}
-    .side-nav button{flex-direction:column; align-items:flex-start; padding:8px; font-size:11.5px}
+    .side-nav button{white-space:nowrap;flex:none;width:auto;background:#fff;border-radius:12px;min-height:40px;padding:8px 12px;font-size:11.5px}
     .side-nav .nav-count{background:transparent; padding:0; height:auto}
+    .shop-main-head{margin-bottom:8px}
+    .card-img{background:#fafafa;grid-template:minmax(0,1fr) / minmax(0,1fr)}
+    .card-img img{height:100%;width:100%;max-height:100%}
+    .card-body{padding:10px}
+    .price-row{padding-top:8px}
+    .hero{box-shadow:0 4px 12px #7a002614}
+    .search{min-height:44px}
     .card-code{display:none}
     .overlay{align-items:flex-end}
   }
