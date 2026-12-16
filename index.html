@@ -2463,7 +2463,7 @@ function lgCalculator() {
  compareB: { term: '5Y', serviceType: 'Visit', modelIndices: [] },
  cart: [],
  toast: { show: false, msg: '' },
- buildVersion: '2026.12.11-v1',
+ buildVersion: '2026.12.16-v1',
  summaryAudience: 'product',
  summaryAudienceLabel() {
  return {general:'แบบทั่วไป', credit:'แบบบัตรเครดิต', account:'แบบหักบัญชีอัตโนมัติ', product:'เฉพาะสินค้าและราคา'}[this.summaryAudience] || 'แบบทั่วไป';
@@ -4488,6 +4488,9 @@ function lgCalculator() {
    if (this.advancePrepaidMonths(item) === 6 && r.start === 7 && r.end === 12) {
      return 'หักคอมโบ ' + cr + '% และส่วนลดจากเงินล่วงหน้าแล้ว';
    }
+   if (this.advancePrepaidMonths(item) >= 12 && r.end <= 12) {
+     return 'หักคอมโบ ' + cr + '% และเฉลี่ยส่วนลดจากเงินล่วงหน้าแล้ว';
+   }
    return 'หักคอมโบ ' + cr + '% แล้ว';
  },
  advanceComboFootnote(item, qty) {
@@ -4496,7 +4499,7 @@ function lgCalculator() {
    if (this.comboRate() <= 0) return head + ' จากนั้นชำระรายเดือน (โปร50%) ตามตาราง';
    const extra = this.advancePrepaidMonths(item) === 6
      ? ' ส่วนลดคอมโบของเงินล่วงหน้านำไปลดเพิ่มในงวด 7–12'
-     : ' งวด 1–12 ใช้ส่วนลดคอมโบอัตราเดียวกัน';
+     : ' ส่วนลดคอมโบของเงินล่วงหน้านำไปเฉลี่ยลดเพิ่มในงวด 1–12';
    return head + ' เงินล่วงหน้าไม่หักคอมโบ' + extra + ' ราคาค่างวดที่แสดง (โปร50%) หักส่วนลดแล้ว ไม่ต้องหักซ้ำ';
  },
  /** หมายเหตุท้ายเครื่อง / กล่องหมายเหตุในใบ — ไม่แปะซ้ำใต้ตารางบิลหรือแถวสินค้า */
@@ -4659,14 +4662,16 @@ function lgCalculator() {
  const regular = Number(item.regular) || Number(item.postPromoPrice) || 0;
  // ล่วงหน้า 6 เดือน: งวด 7-12 หัก regular×cr แล้วปัดค่างวดขึ้น
  //   75QNED86BSA 5Y 15% → 382 / 315 / 765
- // ล่วงหน้า 12 เดือน: งวด 1-12 หักครึ่งราคา×cr เท่ากัน แล้วปัดขึ้น
- //   75NU855BPSA 5Y 15% → 298 · 595
+ // ล่วงหน้า 12 เดือน (user 16 ธ.ค. 2569): งวด 1-12 หักครึ่งราคา×cr + เฉลี่ยคอมโบของเงินล่วงหน้า (ก้อน×cr÷12) แล้วปัดขึ้น
+ //   S95TR 5Y 10% → 224.5−22.45−22.45 = 179.6 → 180 · 15% → 157.15 → 158 · 75NU855BPSA 5Y 15% → 245 · 595
  // OLED83C6 5Y 15% งวด 1-6: 1499×0.85 = 1274.15 → 1275
  const twelve = this.advancePrepaidMonths(item) >= 12;
  for (let k = 1; k <= months; k++) {
  let price = bills[k];
  if (cr > 0) {
-  const disc = (!twelve && k >= 7 && k <= 12) ? (regular * cr) : (bills[k] * cr);
+  const disc = (!twelve && k >= 7 && k <= 12) ? (regular * cr)
+    : (twelve && k <= 12) ? (bills[k] * cr + adv * cr / 12)
+    : (bills[k] * cr);
   price = ceilBaht(bills[k] - disc);
  }
  out.push({ bill: k, base: bills[k], price });
