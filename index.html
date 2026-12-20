@@ -2211,7 +2211,7 @@
  <p class="mb-1"><strong>หมายเหตุ:</strong></p>
  <ol style="list-style:decimal;padding-left:18px;line-height:1.7">
  <!-- หมายเหตุ (2026-12-02): แต่ละบรรทัดโชว์เฉพาะเมื่อใช้กับโปรเดือนนี้ / สินค้าในรายการ · บรรทัดแรกให้ apply_<month>.py แก้ทุกเดือน -->
- <li>ราคานี้คำนวณจาก Price list ธ.ค. (LGETH 30 พ.ย. 2569) · โปรโมชันตั้งแต่ 1–31 ธ.ค. 2569 · STAGE301 (18–31 ธ.ค.) บิล 1–12 99/เดือน (ลด 50% 6 บิล + ชำระล่วงหน้า 594) แล้ว 199/เดือน · แถมไมค์ 50 ท่านแรก · ไม่ร่วมส่วนลดอื่น</li>
+ <li>ราคานี้คำนวณจาก Price list ธ.ค. (LGETH 30 พ.ย. 2569) · โปรโมชันตั้งแต่ 1–31 ธ.ค. 2569 · STAGE301 (18–31 ธ.ค.) บิล 1–12 99/เดือน (ลด 50% 6 บิล + ชำระล่วงหน้า 594) แล้ว 199/เดือน · แถมไมค์ 50 ท่านแรก · ร่วมคอมโบ 10% ได้</li>
  <li x-show="remarkComboLine()" x-text="remarkComboLine()"></li>
  <li x-show="isEventPromoActive()" x-text="(promoConfig.eventPromo.name || 'โปรอีเวนต์') + ' มีผล ' + fmtDate(promoConfig.eventPromo.dateStart) + ' – ' + fmtDate(promoConfig.eventPromo.dateEnd)"></li>
  <li x-show="cartHasNoComboItem()" x-text="remarkNoComboLine()"></li>
@@ -2463,7 +2463,7 @@ function lgCalculator() {
  compareB: { term: '5Y', serviceType: 'Visit', modelIndices: [] },
  cart: [],
  toast: { show: false, msg: '' },
- buildVersion: '2026.12.20-v1',
+ buildVersion: '2026.12.20-v2',
  summaryAudience: 'product',
  summaryAudienceLabel() {
  return {general:'แบบทั่วไป', credit:'แบบบัตรเครดิต', account:'แบบหักบัญชีอัตโนมัติ', product:'เฉพาะสินค้าและราคา'}[this.summaryAudience] || 'แบบทั่วไป';
@@ -3261,7 +3261,7 @@ function lgCalculator() {
           { term:'5Y', serviceType:'No Service', serviceCycle:'ไม่มีบริการ', regular:449, effectiveMonthly:224, promoMonths:0, postPromoPrice:449, advancePayment:1344, billSchedule:[{'range': 'บิล 1-12', 'price': 224, 'note': 'ครึ่งราคา (จ่ายล่วงหน้าแล้ว)'}, {'range': 'บิล 13-60', 'price': 449, 'note': 'ราคาปกติ'}], promo:'บิล 1-12: ฿224 → บิล 13-60: ฿449', totalContractMonths:60, totalSaving:1350 }
         ]}
  ,
- { code:'STAGE301.ATHALBK', freeGift:'แถมฟรี ไมโครโฟน Sherman MIC-150 Plus (Dual Wireless Mic) สำหรับ 50 ท่านแรกเท่านั้น · ไม่ร่วมส่วนลดอื่น', name:'LG xboom STAGE301 · 120W', plans:[
+ { code:'STAGE301.ATHALBK', freeGift:'แถมฟรี ไมโครโฟน Sherman MIC-150 Plus (Dual Wireless Mic) สำหรับ 50 ท่านแรกเท่านั้น', name:'LG xboom STAGE301 · 120W', plans:[
           { term:'5Y', serviceType:'No Service', serviceCycle:'ไม่มีบริการ', regular:199, effectiveMonthly:99, promoMonths:6, postPromoPrice:199, advancePayment:594, billSchedule:[{'range': 'บิล 1-6', 'price': 99, 'note': 'โปรลด 50%'}, {'range': 'บิล 7-12', 'price': 99, 'note': 'หลังหักเงินล่วงหน้า'}, {'range': 'บิล 13-60', 'price': 199, 'note': 'ราคาปกติ'}], promo:'ลด 50% 6 บิล + ชำระล่วงหน้า 594: บิล 1-12 ฿99 → บิล 13-60 ฿199', totalContractMonths:60, totalSaving:600 }
         ]}]},
  'เครื่องกรองน้ำ': { models: [
@@ -4214,9 +4214,10 @@ function lgCalculator() {
  const n = Number(promo.waterRate);
  return n > 0 ? n : 0;
  },
- // STAGE301 ธ.ค. 2569 (18–31 ธ.ค.: ลด 50% 6 บิล + ชำระล่วงหน้า 594): ไม่สามารถใช้ส่วนลดอื่นเพิ่มเติมได้
+ // รุ่นที่ไม่ร่วมคอมโบ (ตอนนี้ไม่มี — STAGE301 ร่วมได้ตั้งแต่โปร 18–31 ธ.ค. 2569)
  isNoComboItem(item) {
- return !!item && item.code === 'STAGE301.ATHALBK';
+ // 20 ธ.ค. 2569: ผู้ใช้ยืนยัน STAGE301 โปร 18–31 ธ.ค. ร่วมคอมโบ 10% ได้ → ไม่มีรุ่นยกเว้น
+ return false;
  },
  comboRateFor(item) {
  if (this.isNoComboItem(item)) return 0;
