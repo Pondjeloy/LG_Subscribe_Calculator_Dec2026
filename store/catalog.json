@@ -6372,19 +6372,24 @@
           "serviceType": "No Service",
           "serviceCycle": "ไม่มีบริการ",
           "regular": 199,
-          "effectiveMonthly": 99.5,
-          "promoMonths": 0,
+          "effectiveMonthly": 99,
+          "promoMonths": 6,
           "postPromoPrice": 199,
-          "advancePayment": 1194,
-          "promo": "บิล 1-12: ฿99.5 → บิล 13-60: ฿199",
+          "advancePayment": 594,
+          "promo": "ลด 50% 6 บิล + ชำระล่วงหน้า 594: บิล 1-12 ฿99 → บิล 13-60 ฿199",
           "totalContractMonths": 60,
-          "totalSaving": 0,
+          "totalSaving": 600,
           "outright": false,
           "billSchedule": [
             {
-              "range": "บิล 1-12",
-              "price": 99.5,
-              "note": "ครึ่งราคา (จ่ายล่วงหน้าแล้ว)"
+              "range": "บิล 1-6",
+              "price": 99,
+              "note": "โปรลด 50%"
+            },
+            {
+              "range": "บิล 7-12",
+              "price": 99,
+              "note": "หลังหักเงินล่วงหน้า"
             },
             {
               "range": "บิล 13-60",

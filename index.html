@@ -2211,7 +2211,7 @@
  <p class="mb-1"><strong>หมายเหตุ:</strong></p>
  <ol style="list-style:decimal;padding-left:18px;line-height:1.7">
  <!-- หมายเหตุ (2026-12-02): แต่ละบรรทัดโชว์เฉพาะเมื่อใช้กับโปรเดือนนี้ / สินค้าในรายการ · บรรทัดแรกให้ apply_<month>.py แก้ทุกเดือน -->
- <li>ราคานี้คำนวณจาก Price list ธ.ค. (LGETH 30 พ.ย. 2569) · โปรโมชันตั้งแต่ 1–31 ธ.ค. 2569</li>
+ <li>ราคานี้คำนวณจาก Price list ธ.ค. (LGETH 30 พ.ย. 2569) · โปรโมชันตั้งแต่ 1–31 ธ.ค. 2569 · STAGE301 (18–31 ธ.ค.) บิล 1–12 99/เดือน (ลด 50% 6 บิล + ชำระล่วงหน้า 594) แล้ว 199/เดือน · แถมไมค์ 50 ท่านแรก · ไม่ร่วมส่วนลดอื่น</li>
  <li x-show="remarkComboLine()" x-text="remarkComboLine()"></li>
  <li x-show="isEventPromoActive()" x-text="(promoConfig.eventPromo.name || 'โปรอีเวนต์') + ' มีผล ' + fmtDate(promoConfig.eventPromo.dateStart) + ' – ' + fmtDate(promoConfig.eventPromo.dateEnd)"></li>
  <li x-show="cartHasNoComboItem()" x-text="remarkNoComboLine()"></li>
@@ -3262,7 +3262,7 @@ function lgCalculator() {
         ]}
  ,
  { code:'STAGE301.ATHALBK', freeGift:'แถมฟรี ไมโครโฟน Sherman MIC-150 Plus (Dual Wireless Mic) สำหรับ 50 ท่านแรกเท่านั้น · ไม่ร่วมส่วนลดอื่น', name:'LG xboom STAGE301 · 120W', plans:[
-          { term:'5Y', serviceType:'No Service', serviceCycle:'ไม่มีบริการ', regular:199, effectiveMonthly:99.5, promoMonths:0, postPromoPrice:199, advancePayment:1194, billSchedule:[{'range': 'บิล 1-12', 'price': 99.5, 'note': 'ครึ่งราคา (จ่ายล่วงหน้าแล้ว)'}, {'range': 'บิล 13-60', 'price': 199, 'note': 'ราคาปกติ'}], promo:'บิล 1-12: ฿99.5 → บิล 13-60: ฿199', totalContractMonths:60, totalSaving:0 }
+          { term:'5Y', serviceType:'No Service', serviceCycle:'ไม่มีบริการ', regular:199, effectiveMonthly:99, promoMonths:6, postPromoPrice:199, advancePayment:594, billSchedule:[{'range': 'บิล 1-6', 'price': 99, 'note': 'โปรลด 50%'}, {'range': 'บิล 7-12', 'price': 99, 'note': 'หลังหักเงินล่วงหน้า'}, {'range': 'บิล 13-60', 'price': 199, 'note': 'ราคาปกติ'}], promo:'ลด 50% 6 บิล + ชำระล่วงหน้า 594: บิล 1-12 ฿99 → บิล 13-60 ฿199', totalContractMonths:60, totalSaving:600 }
         ]}]},
  'เครื่องกรองน้ำ': { models: [
  { code:'WS523S.AEWPLTH', name:'S1 Refresh', plans:[
@@ -4214,7 +4214,7 @@ function lgCalculator() {
  const n = Number(promo.waterRate);
  return n > 0 ? n : 0;
  },
- // STAGE301 ธ.ค. 2569: 199/เดือน ไม่สามารถใช้ส่วนลดอื่นเพิ่มเติมได้
+ // STAGE301 ธ.ค. 2569 (18–31 ธ.ค.: ลด 50% 6 บิล + ชำระล่วงหน้า 594): ไม่สามารถใช้ส่วนลดอื่นเพิ่มเติมได้
  isNoComboItem(item) {
  return !!item && item.code === 'STAGE301.ATHALBK';
  },
