@@ -1,5 +1,5 @@
 {
-  "version": "2026.12.22-v1",
+  "version": "2026.12.22-v2",
   "promo": {
     "name": "Special Combo Promotion 10%",
     "dateStart": "2569-12-01",
@@ -6247,6 +6247,45 @@
             {
               "range": "บิล 13-60",
               "price": 649,
+              "note": "ราคาปกติ"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "category": "ลำโพง / ซาวด์บาร์",
+      "code": "GRAB.ATHALBK",
+      "name": "LG xboom Grab",
+      "image": "assets/products/grab.png",
+      "plans": [
+        {
+          "term": "5Y",
+          "serviceType": "No Service",
+          "serviceCycle": "ไม่มีบริการ",
+          "regular": 109,
+          "effectiveMonthly": 54,
+          "promoMonths": 0,
+          "postPromoPrice": 109,
+          "advancePayment": 324,
+          "promo": "บิล 1-24: ฿54 → บิล 25-30: ฿54 → บิล 31-60: ฿109",
+          "totalContractMonths": 60,
+          "totalSaving": 1320,
+          "outright": false,
+          "billSchedule": [
+            {
+              "range": "บิล 1-24",
+              "price": 54,
+              "note": "ลด 50% 24 เดือน"
+            },
+            {
+              "range": "บิล 25-30",
+              "price": 54,
+              "note": "ลด 50%"
+            },
+            {
+              "range": "บิล 31-60",
+              "price": 109,
               "note": "ราคาปกติ"
             }
           ]
