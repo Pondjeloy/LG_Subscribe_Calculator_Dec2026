@@ -2474,7 +2474,7 @@ function lgCalculator() {
  compareB: { term: '5Y', serviceType: 'Visit', modelIndices: [] },
  cart: [],
  toast: { show: false, msg: '' },
- buildVersion: '2026.12.22-v2',
+ buildVersion: '2026.12.22-v3',
  summaryAudience: 'product',
  summaryAudienceLabel() {
  return {general:'แบบทั่วไป', credit:'แบบบัตรเครดิต', account:'แบบหักบัญชีอัตโนมัติ', product:'เฉพาะสินค้าและราคา'}[this.summaryAudience] || 'แบบทั่วไป';
@@ -5291,9 +5291,9 @@ function lgCalculator() {
        return 'งวด 1–6 โปรลด 50% ฿' + half + '/เดือน · งวด 7–12 หลังหักเงินล่วงหน้า ฿' + half + '/เดือน · งวด 13–' + plan.totalContractMonths + ' ฿' + reg + '/เดือน';
      }
      if (this.advancePrepaidMonths(plan) === 6) {
-       return disc + ' · บิล 1–12 ฿' + half + ' (ครึ่งราคา) · บิล 13–60 ฿' + reg;
+       return disc + ' · บิล 1–' + this.tvHalfPriceEnd(plan) + ' ฿' + half + ' (ครึ่งราคา) · บิล ' + (this.tvHalfPriceEnd(plan) + 1) + '–60 ฿' + reg;
      }
-     return disc + ' ฿' + half + ' · บิล 13–60 ฿' + reg;
+     return disc + ' ฿' + half + ' · บิล ' + (this.tvHalfPriceEnd(plan) + 1) + '–60 ฿' + reg;
    }
    if (!plan.promo) return '';
    return String(plan.promo).replace(/\s*·\s*\*ของแถมรับประกัน 1 ปี/g, '').trim();
