@@ -1,5 +1,5 @@
 {
-  "version": "2026.12.21-v3",
+  "version": "2026.12.22-v1",
   "promo": {
     "name": "Special Combo Promotion 10%",
     "dateStart": "2569-12-01",
@@ -31,12 +31,6 @@
     {
       "id": "WICHIT",
       "name": "WICHIT",
-      "title": "แอดมิน Epromoter",
-      "lineUrl": "https://lin.ee/RIw7X1w"
-    },
-    {
-      "id": "SHANCHANOK",
-      "name": "SHANCHANOK",
       "title": "แอดมิน Epromoter",
       "lineUrl": "https://lin.ee/RIw7X1w"
     },
