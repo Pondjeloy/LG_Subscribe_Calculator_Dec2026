@@ -1,5 +1,5 @@
 {
-  "version": "2026.12.22-v3",
+  "version": "2026.12.25-v1",
   "promo": {
     "name": "Special Combo Promotion 10%",
     "dateStart": "2569-12-01",
@@ -101,6 +101,7 @@
     "โทรทัศน์ Life Style / OLED / QNED / NANO",
     "มอนิเตอร์",
     "ลำโพง / ซาวด์บาร์",
+    "เครื่องดูดฝุ่น",
     "เครื่องกรองน้ำ"
   ],
   "products": [
@@ -280,6 +281,146 @@
             {
               "range": "บิล 1-36",
               "price": 899,
+              "note": "ราคาปกติ"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "category": "ตู้เย็น Side-by-Side",
+      "code": "GC-L257SFZW.APYPLMT",
+      "name": "Side by Side · 22.4 คิว / 635 ลิตร",
+      "image": "assets/products/gc-l257sfzw.png",
+      "plans": [
+        {
+          "term": "5Y",
+          "serviceType": "Visit",
+          "serviceCycle": "ทุก 24 เดือน",
+          "regular": 849,
+          "effectiveMonthly": 149,
+          "promoMonths": 1,
+          "postPromoPrice": 849,
+          "advancePayment": 0,
+          "promo": "บิลแรก 149 ต่อด้วยลด 50% 2 รอบบิล (424) จากนั้น 849/เดือน",
+          "totalContractMonths": 60,
+          "totalSaving": 1550,
+          "outright": false,
+          "billSchedule": [
+            {
+              "range": "บิล 1",
+              "price": 149,
+              "note": "ราคาพิเศษ"
+            },
+            {
+              "range": "บิล 2-3",
+              "price": 424,
+              "note": "โปรลด 50%"
+            },
+            {
+              "range": "บิล 4-60",
+              "price": 849,
+              "note": "ราคาปกติ"
+            }
+          ]
+        },
+        {
+          "term": "7Y",
+          "serviceType": "Visit",
+          "serviceCycle": "ทุก 24 เดือน",
+          "regular": 649,
+          "effectiveMonthly": 149,
+          "promoMonths": 1,
+          "postPromoPrice": 649,
+          "advancePayment": 0,
+          "promo": "บิลแรก 149 ต่อด้วยลด 50% 2 รอบบิล (324) จากนั้น 649/เดือน",
+          "totalContractMonths": 84,
+          "totalSaving": 1150,
+          "outright": false,
+          "billSchedule": [
+            {
+              "range": "บิล 1",
+              "price": 149,
+              "note": "ราคาพิเศษ"
+            },
+            {
+              "range": "บิล 2-3",
+              "price": 324,
+              "note": "โปรลด 50%"
+            },
+            {
+              "range": "บิล 4-84",
+              "price": 649,
+              "note": "ราคาปกติ"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "category": "ตู้เย็น Side-by-Side",
+      "code": "GC-L257KQKW.AEPPLMT",
+      "name": "Side by Side · 22.6 คิว / 641 ลิตร",
+      "image": "assets/products/gc-l257kqkw.png",
+      "plans": [
+        {
+          "term": "5Y",
+          "serviceType": "Visit",
+          "serviceCycle": "ทุก 24 เดือน",
+          "regular": 849,
+          "effectiveMonthly": 149,
+          "promoMonths": 1,
+          "postPromoPrice": 849,
+          "advancePayment": 0,
+          "promo": "บิลแรก 149 ต่อด้วยลด 50% 2 รอบบิล (424) จากนั้น 849/เดือน",
+          "totalContractMonths": 60,
+          "totalSaving": 1550,
+          "outright": false,
+          "billSchedule": [
+            {
+              "range": "บิล 1",
+              "price": 149,
+              "note": "ราคาพิเศษ"
+            },
+            {
+              "range": "บิล 2-3",
+              "price": 424,
+              "note": "โปรลด 50%"
+            },
+            {
+              "range": "บิล 4-60",
+              "price": 849,
+              "note": "ราคาปกติ"
+            }
+          ]
+        },
+        {
+          "term": "7Y",
+          "serviceType": "Visit",
+          "serviceCycle": "ทุก 24 เดือน",
+          "regular": 649,
+          "effectiveMonthly": 149,
+          "promoMonths": 1,
+          "postPromoPrice": 649,
+          "advancePayment": 0,
+          "promo": "บิลแรก 149 ต่อด้วยลด 50% 2 รอบบิล (324) จากนั้น 649/เดือน",
+          "totalContractMonths": 84,
+          "totalSaving": 1150,
+          "outright": false,
+          "billSchedule": [
+            {
+              "range": "บิล 1",
+              "price": 149,
+              "note": "ราคาพิเศษ"
+            },
+            {
+              "range": "บิล 2-3",
+              "price": 324,
+              "note": "โปรลด 50%"
+            },
+            {
+              "range": "บิล 4-84",
+              "price": 649,
               "note": "ราคาปกติ"
             }
           ]
@@ -6427,6 +6568,84 @@
             {
               "range": "บิล 13-60",
               "price": 199,
+              "note": "ราคาปกติ"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "category": "เครื่องดูดฝุ่น",
+      "code": "A9T-CORE.DCGPETH",
+      "name": "All-in-One Tower · แบตเตอรี่ 2 ก้อน · Calming Green",
+      "image": "assets/products/a9t-calming-green-transparent.png",
+      "plans": [
+        {
+          "term": "5Y",
+          "serviceType": "Self",
+          "serviceCycle": "ทุก 12 เดือน",
+          "regular": 649,
+          "effectiveMonthly": 149,
+          "promoMonths": 1,
+          "postPromoPrice": 649,
+          "advancePayment": 0,
+          "promo": "บิลแรก 149 ต่อด้วยลด 50% 2 รอบบิล (324) จากนั้น 649/เดือน",
+          "totalContractMonths": 60,
+          "totalSaving": 1150,
+          "outright": false,
+          "billSchedule": [
+            {
+              "range": "บิล 1",
+              "price": 149,
+              "note": "ราคาพิเศษ"
+            },
+            {
+              "range": "บิล 2-3",
+              "price": 324,
+              "note": "โปรลด 50%"
+            },
+            {
+              "range": "บิล 4-60",
+              "price": 649,
+              "note": "ราคาปกติ"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "category": "เครื่องดูดฝุ่น",
+      "code": "A9T-LITE.DCGPETH",
+      "name": "All-in-One Tower · แบตเตอรี่ 1 ก้อน · Calming Green",
+      "image": "assets/products/a9t-calming-green-transparent.png",
+      "plans": [
+        {
+          "term": "5Y",
+          "serviceType": "Self",
+          "serviceCycle": "ทุก 12 เดือน",
+          "regular": 549,
+          "effectiveMonthly": 149,
+          "promoMonths": 1,
+          "postPromoPrice": 549,
+          "advancePayment": 0,
+          "promo": "บิลแรก 149 ต่อด้วยลด 50% 5 รอบบิล (274) จากนั้น 549/เดือน",
+          "totalContractMonths": 60,
+          "totalSaving": 1775,
+          "outright": false,
+          "billSchedule": [
+            {
+              "range": "บิล 1",
+              "price": 149,
+              "note": "ราคาพิเศษ"
+            },
+            {
+              "range": "บิล 2-6",
+              "price": 274,
+              "note": "โปรลด 50%"
+            },
+            {
+              "range": "บิล 7-60",
+              "price": 549,
               "note": "ราคาปกติ"
             }
           ]
